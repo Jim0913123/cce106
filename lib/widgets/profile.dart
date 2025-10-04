@@ -1,29 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:quizapp/auth/login_screen.dart';
-
 import '../utility/image_path.dart';
-// ✅ import your Login screen
 
 class Profile extends StatelessWidget {
   const Profile({super.key});
 
   Future<void> _logout(BuildContext context) async {
     try {
-      // Sign out from Firebase
       await FirebaseAuth.instance.signOut();
-
-      // Navigate back to Login screen (direct widget instead of route name)
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (_) => const Login()),
       );
     } catch (e) {
-      // Show error if something goes wrong
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text("Logout failed: $e")),
       );
     }
+  }
+
+  void _openLeaderboard(BuildContext context) {
+    Navigator.pushNamed(context, '/leaderboard');
   }
 
   @override
@@ -68,12 +66,17 @@ class Profile extends StatelessWidget {
 
           const Spacer(),
 
+          // Leaderboard button (trophy)
+          IconButton(
+            tooltip: 'Leaderboards',
+            icon: const Icon(Icons.emoji_events_outlined, color: Colors.white),
+            onPressed: () => _openLeaderboard(context),
+          ),
+
           // Logout button
           IconButton(
-            icon: const Icon(
-              Icons.logout,
-              color: Colors.white,
-            ),
+            tooltip: 'Logout',
+            icon: const Icon(Icons.logout, color: Colors.white),
             onPressed: () => _logout(context),
           ),
         ],

@@ -153,25 +153,32 @@ class _AddQuizScreenState extends State<AddQuizScreen> {
       onWillPop: () async => false, // 🚫 disables physical back button & swipe
       child: Scaffold(
         appBar: AppBar(
-          automaticallyImplyLeading: false, // 🚫 removes back arrow in AppBar
-          centerTitle: true,
-          title: const Text(
-            "Add Quiz",
-            style: TextStyle(
-                color: Colors.black, fontSize: 30, fontWeight: FontWeight.bold),
-          ),
-          actions: [
-            IconButton(
-              icon: const Icon(Icons.logout, color: Colors.black),
-              onPressed: () => _logout(context), // ✅ Call logout
-          
-            ),IconButton(
-  icon: const Icon(Icons.emoji_events_outlined, color: Colors.black),
-  onPressed: () => Navigator.pushNamed(context, '/leaderboard'),
+  automaticallyImplyLeading: false,
+  backgroundColor: Colors.white,         // ✅ force visible background
+  foregroundColor: Colors.black,         // ✅ title & default icon color
+  centerTitle: true,
+  title: const Text(
+    "Add Quiz",
+    style: TextStyle(
+      color: Colors.black,
+      fontSize: 30,
+      fontWeight: FontWeight.bold,
+    ),
+  ),
+  actions: [
+    IconButton(
+      tooltip: 'Leaderboard',
+      icon: const Icon(Icons.emoji_events_outlined),
+      onPressed: () => Navigator.pushNamed(context, '/leaderboard'),
+    ),
+    IconButton(
+      tooltip: 'Logout',
+      icon: const Icon(Icons.logout),
+      onPressed: () => _logout(context),
+    ),
+    const SizedBox(width: 8),            // ✅ breathing room on the right
+  ],
 ),
-
-          ],
-        ),
         body: SingleChildScrollView(
           child: Container(
             margin: const EdgeInsets.only(
